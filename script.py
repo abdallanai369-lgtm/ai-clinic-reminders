@@ -14,7 +14,7 @@ TITAN Digital
 def generate(v):
     msg = (
         f"أهلًا بيك يا {v['pname']} 👋\n"
-        f"معاك عيادة {v['doctor']}.\n\n"
+        f"معاك {v['doctor']}.\n\n"
         f"بنفتكرك بمعادك يوم {v['date']} الساعة {v['time']}.\n\n"
         "لو سمحت أكّد الحضور برد برقم:\n"
         "1️⃣ هحضر إن شاء الله\n"
