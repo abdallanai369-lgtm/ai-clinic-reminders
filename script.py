@@ -24,7 +24,7 @@ def generate(v):
     return msg
 
 
-FIELDS = [('pname', 'اسم المريض', 'أحمد محمود'), ('doctor', 'اسم الدكتور/العيادة', 'د. سارة - عيادة سمايل'), ('date', 'تاريخ الموعد', 'الثلاثاء 3 ديسمبر'), ('time', 'الوقت', '6:30 مساء')]
+FIELDS = [('pname', 'اسم المريض', 'أحمد محمود'), ('doctor', 'اسم الدكتور/العيادة', 'د. سارة - عيادة سمايل'), ('date', 'تاريخ الموعد', 'الخميس 3 ديسمبر'), ('time', 'الوقت', '6:30 مساء')]
 
 
 def main():
@@ -34,7 +34,10 @@ def main():
     print("=" * 50)
     values = {}
     for key, label, sample in FIELDS:
-        raw = input(f"{label} [{sample}]: ").strip()
+        try:
+            raw = input(f"{label} [{sample}]: ").strip()
+        except EOFError:
+            raw = ''
         values[key] = raw or sample
     print("\n----- الرسالة الجاهزة -----\n")
     print(generate(values))
